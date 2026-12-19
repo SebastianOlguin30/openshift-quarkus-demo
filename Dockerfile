@@ -16,7 +16,7 @@ USER root
 RUN chmod +x ./mvnw && chown -R 185:0 /workspace && chmod -R g+rwX /workspace
 USER 185
 
-RUN ./mvnw package -DskipTests -B
+RUN mvn package -DskipTests -B
 
 # Etapa 2: Runtime mínimo UBI 9 OpenJDK 21 compatible con OpenShift (non-root)
 FROM registry.access.redhat.com/ubi9/openjdk-21-runtime:latest
